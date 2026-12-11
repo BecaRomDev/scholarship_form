@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Scholarship Form</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+	<style>
+		:root {
+			--bg-page: #09090B;
+			--bg-card: #121216;
+			--bg-input: #0D0D10;
+			--text-primary: #F2EFE9;
+			--text-secondary: #9C968E;
+			--border-subtle: #27252B;
+			--accent: #B91C1C;
+			--accent-bright: #DC2626;
+			--accent-dark: #7F1D1D;
+			--focus-ring: rgba(220, 38, 38, 0.25);
+		}
+
+		* {
+			box-sizing: border-box;
+			margin: 0;
+			padding: 0;
+		}
+
+		body {
+			background-color: var(--bg-page);
+			background-image: radial-gradient(circle at top center, #1F1114 0%, #09090B 65%);
+			color: var(--text-primary);
+			font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+			min-height: 100vh;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			padding: 2rem 1.25rem;
+			-webkit-font-smoothing: antialiased;
+		}
+
+		.card {
+			background-color: var(--bg-card);
+			border: 1px solid var(--border-subtle);
+			border-top: 3px solid var(--accent);
+			border-radius: 4px;
+			box-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.85), 0 0 40px -15px rgba(185, 28, 28, 0.25);
+			max-width: 460px;
+			width: 100%;
+			padding: 3rem 2.75rem;
+			position: relative;
+		}
+
+		.eyebrow {
+			display: block;
+			font-size: 0.72rem;
+			font-weight: 600;
+			letter-spacing: 0.22em;
+			text-transform: uppercase;
+			color: var(--accent-bright);
+			margin-bottom: 0.65rem;
+		}
+
+		h2 {
+			font-family: 'Cinzel', Georgia, serif;
+			font-size: 1.95rem;
+			font-weight: 700;
+			letter-spacing: 0.04em;
+			line-height: 1.2;
+			color: var(--text-primary);
+			margin-bottom: 0.75rem;
+		}
+
+		.subtitle {
+			font-size: 0.9rem;
+			color: var(--text-secondary);
+			line-height: 1.55;
+			margin-bottom: 2.25rem;
+			padding-bottom: 1.5rem;
+			border-bottom: 1px solid var(--border-subtle);
+		}
+
+		.form-group {
+			margin-bottom: 1.45rem;
+			text-align: left;
+		}
+
+		label {
+			display: block;
+			font-size: 0.78rem;
+			font-weight: 600;
+			letter-spacing: 0.1em;
+			text-transform: uppercase;
+			color: var(--text-secondary);
+			margin-bottom: 0.5rem;
+		}
+
+		input[type="text"],
+		input[type="email"] {
+			width: 100%;
+			padding: 0.85rem 1rem;
+			font-family: inherit;
+			font-size: 0.95rem;
+			color: var(--text-primary);
+			background-color: var(--bg-input);
+			border: 1px solid var(--border-subtle);
+			border-radius: 3px;
+			transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+		}
+
+		input[type="text"]::placeholder,
+		input[type="email"]::placeholder {
+			color: #524E57;
+		}
+
+		input[type="text"]:focus,
+		input[type="email"]:focus {
+			outline: none;
+			background-color: #15141A;
+			border-color: var(--accent-bright);
+			box-shadow: 0 0 0 3px var(--focus-ring);
+		}
+
+		.checkbox-group {
+			display: flex;
+			align-items: flex-start;
+			gap: 0.75rem;
+			margin: 1.75rem 0 2.15rem;
+			text-align: left;
+		}
+
+		input[type="checkbox"] {
+			appearance: none;
+			-webkit-appearance: none;
+			flex-shrink: 0;
+			width: 1.15rem;
+			height: 1.15rem;
+			margin-top: 0.12rem;
+			border: 1.5px solid #45414D;
+			border-radius: 2px;
+			background-color: var(--bg-input);
+			cursor: pointer;
+			display: grid;
+			place-content: center;
+			transition: all 0.18s ease;
+		}
+
+		input[type="checkbox"]::before {
+			content: "";
+			width: 0.62rem;
+			height: 0.62rem;
+			transform: scale(0);
+			transition: transform 0.15s ease-in-out;
+			box-shadow: inset 1em 1em #F2EFE9;
+			clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+		}
+
+		input[type="checkbox"]:checked {
+			background-color: var(--accent);
+			border-color: var(--accent-bright);
+		}
+
+		input[type="checkbox"]:checked::before {
+			transform: scale(1);
+		}
+
+		input[type="checkbox"]:focus-visible {
+			outline: none;
+			box-shadow: 0 0 0 3px var(--focus-ring);
+		}
+
+		.checkbox-group label {
+			margin-bottom: 0;
+			font-size: 0.85rem;
+			font-weight: 400;
+			letter-spacing: 0.01em;
+			text-transform: none;
+			color: var(--text-secondary);
+			line-height: 1.45;
+			cursor: pointer;
+		}
+
+		input[type="submit"] {
+			width: 100%;
+			padding: 1rem 1.5rem;
+			font-family: 'Cinzel', Georgia, serif;
+			font-size: 0.95rem;
+			font-weight: 700;
+			letter-spacing: 0.16em;
+			text-transform: uppercase;
+			color: #F2EFE9;
+			background: linear-gradient(180deg, var(--accent-bright) 0%, var(--accent-dark) 100%);
+			border: 1px solid var(--accent-bright);
+			border-radius: 3px;
+			cursor: pointer;
+			box-shadow: 0 6px 20px -4px rgba(185, 28, 28, 0.5);
+			transition: filter 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+		}
+
+		input[type="submit"]:hover {
+			filter: brightness(1.12);
+			box-shadow: 0 10px 26px -4px rgba(220, 38, 38, 0.65);
+		}
+
+		input[type="submit"]:active {
+			transform: translateY(1px);
+		}
+
+		@media (max-width: 480px) {
+			.card {
+				padding: 2.25rem 1.5rem;
+			}
+			h2 {
+				font-size: 1.65rem;
+			}
+		}
+	</style>
+</head>
+<body>
+	<main class="card">
+		<span class="eyebrow">Application Portal</span>
+		<h2>Hunter Devs Scholarship Form</h2>
+		<p class="subtitle">Enter your credentials below to register your submission.</p>
+
+		<form action="AI_process_scholarship.php" method="post">
+			<div class="form-group">
+				<label for="first">First Name</label>
+				<input type="text" name="fName" id="first" required autofocus>
+			</div>
+
+			<div class="form-group">
+				<label for="last">Last Name</label>
+				<input type="text" name="lName" id="last" required>
+			</div>
+
+			<div class="form-group">
+				<label for="email">Email</label>
+				<input type="email" name="user_email" id="email" required placeholder="accountname@example.com">
+			</div>
+
+			<div class="checkbox-group">
+				<input type="checkbox" name="correct" id="check" value="yes">
+				<label for="check">I agree to the above information is accurate</label>
+			</div>
+
+			<input type="submit" name="submit" value="Send Form">
+		</form>
+	</main>
+</body>
+</html>
